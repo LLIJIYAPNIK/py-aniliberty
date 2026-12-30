@@ -9,6 +9,14 @@ project follows [Semantic Versioning](https://semver.org/). Entries are generate
 `main` whenever a GitHub Release is published — don't hand-edit released sections, fix the
 underlying commit message instead and let the next release regenerate this file.
 
+## [1.1.0] - 2026-12-30
+
+### Added
+
+- Optional on-disk response cache with a TTL in HttpClient
+- AniLiberty(cache_dir=..., cache_ttl=...) and refresh=True on public read methods
+- Disable response caching when cache_ttl=0
+
 ## [1.0.0] - 2026-10-16
 
 ### Breaking changes
@@ -87,6 +95,7 @@ underlying commit message instead and let the next release regenerate this file.
 - Publish to PyPI from GitHub Releases via Trusted Publishing
 - Regenerate CHANGELOG.md with git-cliff when a release is published
 
+[1.1.0]: https://github.com/LLIJIYAPNIK/py-aniliberty/compare/v1.0.0..v1.1.0
 [1.0.0]: https://github.com/LLIJIYAPNIK/py-aniliberty/compare/v0.4.0..v1.0.0
 [0.4.0]: https://github.com/LLIJIYAPNIK/py-aniliberty/compare/v0.3.0..v0.4.0
 [0.3.0]: https://github.com/LLIJIYAPNIK/py-aniliberty/compare/v0.2.0..v0.3.0
