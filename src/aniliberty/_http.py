@@ -153,8 +153,8 @@ class HttpClient:
             cache_dir: Directory for the response cache, created on the first write.
                 ``None`` (the default) disables caching.
             cache_ttl: Seconds after which a cached response is stale and fetched again.
-                ``None`` means cached responses never expire on their own. Ignored without
-                ``cache_dir``.
+                ``None`` means cached responses never expire on their own; ``0`` disables
+                caching. Ignored without ``cache_dir``.
             sleep: Async sleep function used for pacing and backoff. Replaceable in tests.
             clock: Monotonic time source used for pacing. Replaceable in tests.
             cache_clock: Wall-clock time source used to stamp and expire cache entries.
@@ -192,7 +192,9 @@ class HttpClient:
         self._pacing_lock = asyncio.Lock()
         self._last_request_at: float | None = None
         self._cache = (
-            None if cache_dir is None else DiskCache(cache_dir, ttl=cache_ttl, clock=cache_clock)
+            None
+            if cache_dir is None or cache_ttl == 0
+            else DiskCache(cache_dir, ttl=cache_ttl, clock=cache_clock)
         )
 
     @property

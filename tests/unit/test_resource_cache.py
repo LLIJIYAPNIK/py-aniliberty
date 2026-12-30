@@ -175,6 +175,10 @@ def test_cache_is_off_by_default() -> None:
     assert AniLiberty().http.cache_dir is None
 
 
+def test_zero_ttl_turns_cache_off(tmp_path: Path) -> None:
+    assert AniLiberty(cache_dir=tmp_path, cache_ttl=0).http.cache_dir is None
+
+
 async def test_cached_release_end_to_end(tmp_path: Path) -> None:
     seen: list[httpx.Request] = []
 

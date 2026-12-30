@@ -21,7 +21,7 @@ async with AniLiberty(cache_dir=".aniliberty_cache", cache_ttl=6 * 3600) as clie
 | Parameter | Default | Meaning |
 |---|---|---|
 | `cache_dir` | `None` | Directory for cache files, created on the first write. `None` disables the cache. |
-| `cache_ttl` | `None` | Seconds a cached response stays fresh. `None` — forever, until `refresh=True`. |
+| `cache_ttl` | `None` | Seconds a cached response stays fresh. `None` — forever, until `refresh=True`; `0` disables the cache. |
 
 A stale entry isn't an error: the call simply goes to the API and the new response replaces
 it. `refresh=True` does the same before the TTL runs out.

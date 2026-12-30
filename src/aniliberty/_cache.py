@@ -39,7 +39,7 @@ class DiskCache:
         Args:
             cache_dir: Directory to store cache files in. Created on the first write.
             ttl: Seconds after which an entry is treated as a miss. ``None`` means entries
-                never expire.
+                never expire; ``0`` makes every lookup a miss.
             clock: Wall-clock time source used to stamp and check entries (not a monotonic
                 one: entries outlive the process). Replaceable in tests.
 
@@ -59,6 +59,8 @@ class DiskCache:
 
     def get(self, key: str) -> Any | None:
         """Return the cached value for ``key``, or ``None`` on a miss or an expired entry."""
+        if self._ttl == 0:
+            return None
         try:
             entry = json.loads(self._path_for(key).read_text(encoding="utf-8"))
             cached_at = float(entry["cached_at"])

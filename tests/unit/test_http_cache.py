@@ -272,6 +272,18 @@ async def test_cache_hit_is_logged(tmp_path: Path, caplog: pytest.LogCaptureFixt
     assert "GET https://aniliberty.top/api/v1/x: from cache" in caplog.text
 
 
+@pytest.mark.parametrize("ttl", [0, 0.0])
+async def test_zero_ttl_disables_caching(tmp_path: Path, ttl: float) -> None:
+    api = Api()
+    cache_dir = tmp_path / "cache"
+    client = make_client(api, cache_dir, cache_ttl=ttl)
+
+    assert client.cache_dir is None
+    assert await client.request("GET", "/x", cache=True) == {"n": 1}
+    assert await client.request("GET", "/x", cache=True) == {"n": 2}
+    assert not cache_dir.exists()
+
+
 def test_negative_ttl_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="cache_ttl"):
         HttpClient(cache_dir=tmp_path, cache_ttl=-1)

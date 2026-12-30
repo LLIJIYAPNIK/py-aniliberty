@@ -110,7 +110,8 @@ class AniLiberty:
                 ``token`` is set. See the caching guide.
             cache_ttl: Seconds after which a cached response is stale and fetched again,
                 e.g. ``6 * 3600``. ``None`` means cached responses never expire on their
-                own — pass ``refresh=True`` to a method to fetch anew anyway.
+                own — pass ``refresh=True`` to a method to fetch anew anyway. ``0`` disables
+                caching even when ``cache_dir`` is set.
 
         Raises:
             ValueError: ``max_concurrency`` is less than 1 or ``cache_ttl`` is negative.

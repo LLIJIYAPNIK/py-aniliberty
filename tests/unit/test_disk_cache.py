@@ -90,6 +90,13 @@ def test_broken_entry_is_a_miss(tmp_path: Path, content: str) -> None:
     assert cache.get("key") is None
 
 
+def test_zero_ttl_always_misses(tmp_path: Path) -> None:
+    clock = FakeClock()
+    DiskCache(tmp_path, clock=clock).set("key", [1])
+
+    assert DiskCache(tmp_path, ttl=0, clock=clock).get("key") is None
+
+
 def test_negative_ttl_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="cache_ttl"):
         DiskCache(tmp_path, ttl=-1)
